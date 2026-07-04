@@ -1,0 +1,17 @@
+Skipping image OS validation for hb__aa674cf18d9f837cbe3d8158409cac03: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact 'report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "/Users/rajshah/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+  File "/Users/rajshah/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1019, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "/Users/rajshah/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1004, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "/Users/rajshah/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 186, in download_file
+    await self._env._run_docker_compose_command(
+  File "/Users/rajshah/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 625, in _run_docker_compose_command
+    raise RuntimeError(
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__u7iu48m__env --project-directory /Users/rajshah/Developer/Hanshake AI/log-report/environment -f /private/var/folders/dt/t7zmqth14r5_6l_tggn63mv00000gn/T/tmps477k1l5/log-report__u7iU48M__env-docker-compose-resources.json -f /Users/rajshah/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /private/var/folders/dt/t7zmqth14r5_6l_tggn63mv00000gn/T/tmphmlio998/docker-compose-mounts.json cp main:report.json jobs/2026-07-04__15-20-36/log-report__u7iU48M/artifacts/report.json. Return code: 1. Stdout:  log-report__u7iu48m__env-main-1 copy log-report__u7iu48m__env-main-1:report.json to jobs/2026-07-04__15-20-36/log-report__u7iU48M/artifacts/report.json Copying
+Error response from daemon: Could not find the file report.json in container eb0109c5d5c21482f48703a821e4cebcbae2233ac394f5386fe2c0936d750c3a
+. Stderr: None. 

@@ -1,0 +1,41 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 2,
+            "passed": 1,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1783159399.4080117,
+            "stop": 1783159399.4370599
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_criterion_1",
+                "status": "passed",
+                "duration": 0.0009477089999982979,
+                "start": 1783159399.4185183,
+                "stop": 1783159399.4198842,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_criterion_2",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.001324165999999849,
+                "start": 1783159399.420074,
+                "stop": 1783159399.4364467,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_criterion_2():\n        \"\"\"Criterion 2: The file contains a JSON object with the following keys: total_requests, unique_ips, top_path.\"\"\"\n        with open(\"/workspace/report.json\") as f:\n            data = json.load(f)\n>       assert data.get(\"total_requests\") == 6, f\"Expected total_requests to be 6\"\nE       AssertionError: Expected total_requests to be 6\nE       assert 999 == 6\nE        +  where 999 = <built-in method get of dict object at 0xffff8a7311c0>('total_requests')\nE        +    where <built-in method get of dict object at 0xffff8a7311c0> = {'top_path': '/index.html', 'total_requests': 999, 'unique_ips': 3}.get\n\n/tests/test_outputs.py:12: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

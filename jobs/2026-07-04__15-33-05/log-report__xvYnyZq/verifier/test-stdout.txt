@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 2 items
+
+../tests/test_outputs.py .F                                              [100%]
+
+=================================== FAILURES ===================================
+_______________________________ test_criterion_2 _______________________________
+
+    def test_criterion_2():
+        """Criterion 2: The file contains a JSON object with the following keys: total_requests, unique_ips, top_path."""
+        with open("/workspace/report.json") as f:
+            data = json.load(f)
+>       assert data.get("total_requests") == 6, f"Expected total_requests to be 6"
+E       AssertionError: Expected total_requests to be 6
+E       assert 999 == 6
+E        +  where 999 = <built-in method get of dict object at 0xffff8a7311c0>('total_requests')
+E        +    where <built-in method get of dict object at 0xffff8a7311c0> = {'top_path': '/index.html', 'total_requests': 999, 'unique_ips': 3}.get
+
+/tests/test_outputs.py:12: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_criterion_1
+FAILED ../tests/test_outputs.py::test_criterion_2 - AssertionError: Expected ...
+========================= 1 failed, 1 passed in 0.03s ==========================
